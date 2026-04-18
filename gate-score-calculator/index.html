@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GATE Prep Companion tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="app.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Main SPA Layout containing Sidebar and Content -->
+    <div class="spa-layout">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-circle small-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <h2>GATE Companion</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><button class="nav-btn active" data-view="view-dashboard">Dashboard</button></li>
+                <li><button class="nav-btn" data-view="view-calculator">Calculate Marks</button></li>
+                <li><button class="nav-btn" data-view="view-analytics">Analytics & Insights</button></li>
+                <li><button class="nav-btn" data-view="view-predictions">Predictions</button></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="spa-content">
+            <!-- 1. Dashboard View -->
+            <section id="view-dashboard" class="spa-view active-view">
+                <div class="dashboard-header">
+                    <h2>Dashboard</h2>
+                    <p class="subtitle">Welcome to your daily GATE preparation hub.</p>
+                </div>
+                <div class="summary-cards">
+                    <div class="summary-card glass-panel">
+                        <div class="card-title">Last Test Score</div>
+                        <div class="card-value" id="dash-last-score">--</div>
+                    </div>
+                    <div class="summary-card glass-panel">
+                        <div class="card-title">Overall Average</div>
+                        <div class="card-value" id="dash-avg-score">--</div>
+                    </div>
+                    <div class="summary-card glass-panel">
+                        <div class="card-title">Target Score</div>
+                        <div class="card-value editable" id="dash-target-score" onclick="editTargetScore()">85</div>
+                        <div class="card-subtitle">Click to edit</div>
+                    </div>
+                    <div class="summary-card glass-panel">
+                        <div class="card-title">Study Streak</div>
+                        <div class="card-value" id="dash-streak">1</div>
+                        <div class="card-subtitle">Days</div>
+                    </div>
+                </div>
+                <div class="quick-links">
+                    <button class="primary-btn" onclick="switchView('view-calculator')">Calculate New Marks</button>
+                    <button class="primary-btn secondary" onclick="switchView('view-analytics')">View Analytics</button>
+                    <button class="primary-btn secondary" onclick="switchView('view-predictions')">Get Predictions</button>
+                </div>
+            </section>
+
+            <!-- 2. Calculator View (Original Tool) -->
+            <section id="view-calculator" class="spa-view" style="display: none;">
+                <div class="app-container">
+        <!-- Header -->
+        <header class="hero">
+            <div class="logo-circle">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+            </div>
+            <h1>GATE Score Calculator</h1>
+            <p>Upload or paste the HTML source code of your Digialm Response Sheet to instantly calculate your official score using the authenticated Master Answer Key.</p>
+        </header>
+
+        <!-- Input Area -->
+        <section class="input-section glass-panel">
+            <h2>Enter Response Sheet HTML</h2>
+            <div class="instructions">
+                <span class="step-badge">1</span> Open your GATE response sheet URL in your browser.<br>
+                <span class="step-badge">2</span> Copy the URL from the address bar.<br>
+                <span class="step-badge">3</span> Paste the link into the box below.
+            </div>
+            
+            <div class="input-controls">
+                <div style="margin-bottom: 15px;">
+                    <label for="shift-select" style="display:block; margin-bottom: 5px; font-weight:600; color:#e2e8f0;">Select Examination Shift:</label>
+                    <select id="shift-select" class="url-input" style="cursor:pointer; font-weight:bold;">
+                        <option value="1">Shift 1 (Session 3: 9:30 AM)</option>
+                        <option value="2" selected>Shift 2 (Session 4: 2:30 PM)</option>
+                    </select>
+                </div>
+                <input type="url" id="url-input" class="url-input" placeholder="Paste your Response Sheet URL here (e.g. https://cdn.digialm.com/.../GATE...html)">
+                <p class="separator"><span>OR PASTE HTML CONTENT</span></p>
+                <textarea id="html-input" placeholder="Paste your HTML source code here as a fallback..."></textarea>
+            </div>
+            
+            <button id="calculate-btn" class="primary-btn">Compute Score</button>
+        </section>
+
+        <!-- Results Dashboard -->
+        <section id="score-card" class="results-section" style="display: none;">
+            <div class="score-header">
+                <h2>Your Estimated Score</h2>
+                <div class="score-display">
+                    <div class="score-huge" id="total-score">0.00</div>
+                    <div class="score-label">out of 100</div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-title">Total Attempted</div>
+                    <div class="stat-value" id="total-attempted">0</div>
+                </div>
+                <div class="stat-box pos">
+                    <div class="stat-title">Positive Marks</div>
+                    <div class="stat-value" id="total-positive">+0.00</div>
+                </div>
+                <div class="stat-box neg">
+                    <div class="stat-title">Negative Marks</div>
+                    <div class="stat-value" id="total-negative">0.00</div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <h3>Detailed Question Analysis</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Q.No</th>
+                            <th>Type</th>
+                            <th>Key</th>
+                            <th>Your Answer</th>
+                            <th>Max Marks</th>
+                            <th>Earned</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="analysis-tbody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+                </div>
+            </section>
+
+            <!-- 3. Analytics View -->
+            <section id="view-analytics" class="spa-view" style="display: none;">
+                <div class="analytics-header">
+                    <h2>Analytics Dashboard</h2>
+                    <button class="primary-btn small-btn" id="export-pdf-btn">Generate PDF Report</button>
+                </div>
+                
+                <div class="no-data-msg" id="analytics-no-data" style="display:none;">
+                    Please calculate at least one test in the "Calculate Marks" section to see trends.
+                </div>
+
+                <div id="analytics-content">
+                    <div class="ai-suggestions glass-panel mb-2">
+                        <h3>🤖 AI-Powered Weak Area Suggestions <span class="help-tooltip" title="We analyze your correctness across core subjects using rule-based metrics to generate these actionable tasks step-by-step.">?</span></h3>
+                        <div id="ai-suggestions-list">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="charts-row">
+                        <div class="chart-container glass-panel">
+                            <h3>Score Trend (All Tests)</h3>
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                        <div class="chart-container glass-panel">
+                            <h3>Accuracy (Latest)</h3>
+                            <canvas id="accuracyChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container glass-panel full-width">
+                        <h3>Strong vs Weak Topics</h3>
+                        <canvas id="topicBarChart"></canvas>
+                    </div>
+
+                    <div class="error-analysis glass-panel">
+                        <h3>Detailed Topic Breakdown & Error Analysis</h3>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Topic / Subject</th>
+                                        <th>Attempted</th>
+                                        <th>Accuracy %</th>
+                                        <th>Marks Scored</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="topic-analysis-tbody">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <h4 style="margin-top:20px; margin-bottom:10px;">Specific Mistakes (Focus Areas)</h4>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Q.No</th>
+                                        <th>Your Answer</th>
+                                        <th>Correct Answer</th>
+                                        <th>Action Plan Note</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="error-list-tbody">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Predictions View -->
+            <section id="view-predictions" class="spa-view" style="display: none;">
+                <h2>Rank & College Predictor</h2>
+                <div class="instructions mb-2">
+                    Predict your expected Rank and shortlist potential Colleges/PSUs. We auto-load your latest marks, but you can manually override them below.
+                </div>
+                
+                <div class="glass-panel text-center mb-2 predictor-input">
+                    <div class="input-controls" style="display:flex; gap:15px; align-items:center; justify-content:center; flex-wrap:wrap;">
+                        <label>Expected Marks:</label>
+                        <input type="number" id="pred-marks" step="0.01" class="url-input" style="max-width: 150px; margin-bottom:0;" placeholder="e.g. 68.5">
+                        
+                        <label>Category:</label>
+                        <select id="pred-category" class="url-input" style="max-width: 180px; margin-bottom:0;">
+                            <option value="GEN">General</option>
+                            <option value="OBC">OBC-NCL</option>
+                            <option value="SC">SC</option>
+                            <option value="ST">ST</option>
+                        </select>
+                        <button class="primary-btn" style="max-width:200px;" id="predict-btn">Predict My Rank</button>
+                    </div>
+                </div>
+
+                <div id="prediction-results" style="display:none;">
+                    <div class="rank-result glass-panel text-center mb-2" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));">
+                        <h3>Expected All India Rank</h3>
+                        <div class="score-huge" id="pred-rank-display" style="font-size:3.5rem; margin:10px 0;">--</div>
+                    </div>
+
+                    <div class="charts-row">
+                        <div class="chart-container glass-panel">
+                            <h3>Probable IITs/NITs / Institutes</h3>
+                            <ul class="prediction-list" id="college-prob-list">
+                                <!-- JS -->
+                            </ul>
+                        </div>
+                        <div class="chart-container glass-panel">
+                            <h3>PSU Opportunities</h3>
+                            <ul class="prediction-list" id="psu-prob-list">
+                                <!-- JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

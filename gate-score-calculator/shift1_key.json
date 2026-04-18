@@ -1,0 +1,457 @@
+{
+    "22848211137": {
+        "question_number": 1,
+        "question_type": "MCQ",
+        "section": "GA",
+        "answer_key": "B",
+        "marks": 1
+    },
+    "22848211138": {
+        "question_number": 2,
+        "question_type": "MCQ",
+        "section": "GA",
+        "answer_key": "C",
+        "marks": 1
+    },
+    "22848211139": {
+        "question_number": 3,
+        "question_type": "MCQ",
+        "section": "GA",
+        "answer_key": "C",
+        "marks": 1
+    },
+    "22848211140": {
+        "question_number": 4,
+        "question_type": "MCQ",
+        "section": "GA",
+        "answer_key": "D",
+        "marks": 1
+    },
+    "22848211141": {
+        "question_number": 5,
+        "question_type": "MCQ",
+        "section": "GA",
+        "answer_key": "C",
+        "marks": 1
+    },
+    "22848211142": {
+        "question_number": 6,
+        "question_type": "MCQ",
+        "section": "GA",
+        "answer_key": "B",
+        "marks": 2
+    },
+    "22848211143": {
+        "question_number": 7,
+        "question_type": "MCQ",
+        "section": "GA",
+        "answer_key": "D",
+        "marks": 2
+    },
+    "22848211144": {
+        "question_number": 8,
+        "question_type": "MCQ",
+        "section": "GA",
+        "answer_key": "A",
+        "marks": 2
+    },
+    "22848211145": {
+        "question_number": 9,
+        "question_type": "MCQ",
+        "section": "GA",
+        "answer_key": "A",
+        "marks": 2
+    },
+    "22848211146": {
+        "question_number": 10,
+        "question_type": "MCQ",
+        "section": "GA",
+        "answer_key": "C",
+        "marks": 2
+    },
+    "22848211147": {
+        "question_number": 11,
+        "question_type": "MCQ",
+        "section": "CS-1",
+        "answer_key": "B",
+        "marks": 1
+    },
+    "22848211148": {
+        "question_number": 12,
+        "question_type": "MCQ",
+        "section": "CS-1",
+        "answer_key": "A",
+        "marks": 1
+    },
+    "22848211149": {
+        "question_number": 13,
+        "question_type": "MCQ",
+        "section": "CS-1",
+        "answer_key": "A",
+        "marks": 1
+    },
+    "22848211150": {
+        "question_number": 14,
+        "question_type": "MCQ",
+        "section": "CS-1",
+        "answer_key": "B",
+        "marks": 1
+    },
+    "22848211151": {
+        "question_number": 15,
+        "question_type": "MCQ",
+        "section": "CS-1",
+        "answer_key": "D",
+        "marks": 1
+    },
+    "22848211152": {
+        "question_number": 16,
+        "question_type": "MCQ",
+        "section": "CS-1",
+        "answer_key": "B",
+        "marks": 1
+    },
+    "22848211153": {
+        "question_number": 17,
+        "question_type": "MCQ",
+        "section": "CS-1",
+        "answer_key": "A",
+        "marks": 1
+    },
+    "22848211154": {
+        "question_number": 18,
+        "question_type": "MCQ",
+        "section": "CS-1",
+        "answer_key": "D",
+        "marks": 1
+    },
+    "22848211155": {
+        "question_number": 19,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "A;C;D",
+        "marks": 1
+    },
+    "22848211156": {
+        "question_number": 20,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "B;D",
+        "marks": 1
+    },
+    "22848211157": {
+        "question_number": 21,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "A;C",
+        "marks": 1
+    },
+    "22848211158": {
+        "question_number": 22,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "B;C",
+        "marks": 1
+    },
+    "22848211159": {
+        "question_number": 23,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "B;C",
+        "marks": 1
+    },
+    "22848211160": {
+        "question_number": 24,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "C",
+        "marks": 1
+    },
+    "22848211161": {
+        "question_number": 25,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "A;B;C",
+        "marks": 1
+    },
+    "22848211162": {
+        "question_number": 26,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "B;D",
+        "marks": 1
+    },
+    "22848211163": {
+        "question_number": 27,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "C",
+        "marks": 1
+    },
+    "22848211164": {
+        "question_number": 28,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "C",
+        "marks": 1
+    },
+    "22848211165": {
+        "question_number": 29,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "A;C",
+        "marks": 1
+    },
+    "22848211166": {
+        "question_number": 30,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "C;D",
+        "marks": 1
+    },
+    "22848211167": {
+        "question_number": 31,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "A;B;C",
+        "marks": 1
+    },
+    "22848211168": {
+        "question_number": 32,
+        "question_type": "NAT",
+        "section": "CS-1",
+        "answer_key": "3 to 3",
+        "marks": 1
+    },
+    "22848211169": {
+        "question_number": 33,
+        "question_type": "NAT",
+        "section": "CS-1",
+        "answer_key": "11 to 11",
+        "marks": 1
+    },
+    "22848211170": {
+        "question_number": 34,
+        "question_type": "NAT",
+        "section": "CS-1",
+        "answer_key": "9 to 9",
+        "marks": 1
+    },
+    "22848211171": {
+        "question_number": 35,
+        "question_type": "NAT",
+        "section": "CS-1",
+        "answer_key": "6 to 6",
+        "marks": 1
+    },
+    "22848211172": {
+        "question_number": 36,
+        "question_type": "MCQ",
+        "section": "CS-1",
+        "answer_key": "C",
+        "marks": 2
+    },
+    "22848211173": {
+        "question_number": 37,
+        "question_type": "MCQ",
+        "section": "CS-1",
+        "answer_key": "B",
+        "marks": 2
+    },
+    "22848211174": {
+        "question_number": 38,
+        "question_type": "MCQ",
+        "section": "CS-1",
+        "answer_key": "A",
+        "marks": 2
+    },
+    "22848211175": {
+        "question_number": 39,
+        "question_type": "MCQ",
+        "section": "CS-1",
+        "answer_key": "B",
+        "marks": 2
+    },
+    "22848211176": {
+        "question_number": 40,
+        "question_type": "MCQ",
+        "section": "CS-1",
+        "answer_key": "D",
+        "marks": 2
+    },
+    "22848211177": {
+        "question_number": 41,
+        "question_type": "MCQ",
+        "section": "CS-1",
+        "answer_key": "A",
+        "marks": 2
+    },
+    "22848211178": {
+        "question_number": 42,
+        "question_type": "MCQ",
+        "section": "CS-1",
+        "answer_key": "D",
+        "marks": 2
+    },
+    "22848211179": {
+        "question_number": 43,
+        "question_type": "MCQ",
+        "section": "CS-1",
+        "answer_key": "B",
+        "marks": 2
+    },
+    "22848211180": {
+        "question_number": 44,
+        "question_type": "MCQ",
+        "section": "CS-1",
+        "answer_key": "B",
+        "marks": 2
+    },
+    "22848211181": {
+        "question_number": 45,
+        "question_type": "MCQ",
+        "section": "CS-1",
+        "answer_key": "B",
+        "marks": 2
+    },
+    "22848211182": {
+        "question_number": 46,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "A;C;D",
+        "marks": 2
+    },
+    "22848211183": {
+        "question_number": 47,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "A",
+        "marks": 2
+    },
+    "22848211184": {
+        "question_number": 48,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "B;D",
+        "marks": 2
+    },
+    "22848211185": {
+        "question_number": 49,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "A;D",
+        "marks": 2
+    },
+    "22848211186": {
+        "question_number": 50,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "B;D",
+        "marks": 2
+    },
+    "22848211187": {
+        "question_number": 51,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "C",
+        "marks": 2
+    },
+    "22848211188": {
+        "question_number": 52,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "B;D",
+        "marks": 2
+    },
+    "22848211189": {
+        "question_number": 53,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "A;B;D",
+        "marks": 2
+    },
+    "22848211190": {
+        "question_number": 54,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "B;C",
+        "marks": 2
+    },
+    "22848211191": {
+        "question_number": 55,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "B;C",
+        "marks": 2
+    },
+    "22848211192": {
+        "question_number": 56,
+        "question_type": "MSQ",
+        "section": "CS-1",
+        "answer_key": "A;B;C",
+        "marks": 2
+    },
+    "22848211193": {
+        "question_number": 57,
+        "question_type": "NAT",
+        "section": "CS-1",
+        "answer_key": "34 to 34",
+        "marks": 2
+    },
+    "22848211194": {
+        "question_number": 58,
+        "question_type": "NAT",
+        "section": "CS-1",
+        "answer_key": "4.24 to 4.26",
+        "marks": 2
+    },
+    "22848211195": {
+        "question_number": 59,
+        "question_type": "NAT",
+        "section": "CS-1",
+        "answer_key": "77.3 to 77.3",
+        "marks": 2
+    },
+    "22848211196": {
+        "question_number": 60,
+        "question_type": "NAT",
+        "section": "CS-1",
+        "answer_key": "95 to 95",
+        "marks": 2
+    },
+    "22848211197": {
+        "question_number": 61,
+        "question_type": "NAT",
+        "section": "CS-1",
+        "answer_key": "65536 to 65536",
+        "marks": 2
+    },
+    "22848211198": {
+        "question_number": 62,
+        "question_type": "NAT",
+        "section": "CS-1",
+        "answer_key": "7 to 7",
+        "marks": 2
+    },
+    "22848211199": {
+        "question_number": 63,
+        "question_type": "NAT",
+        "section": "CS-1",
+        "answer_key": "4 to 4",
+        "marks": 2
+    },
+    "22848211200": {
+        "question_number": 64,
+        "question_type": "NAT",
+        "section": "CS-1",
+        "answer_key": "9.5 to 9.5",
+        "marks": 2
+    },
+    "22848211201": {
+        "question_number": 65,
+        "question_type": "NAT",
+        "section": "CS-1",
+        "answer_key": "6 to 6",
+        "marks": 2
+    }
+}
